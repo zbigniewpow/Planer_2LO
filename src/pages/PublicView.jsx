@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
 import { ArrowLeft, School } from 'lucide-react'
 import { supabase } from '../supabaseClient'
 import ScheduleGrid from '../components/ScheduleGrid'
@@ -123,12 +122,13 @@ export default function PublicView() {
   return (
     <div className="min-h-screen bg-slate-50 px-4 py-10">
       <div className="mx-auto max-w-5xl space-y-6">
-        <Link
-          to="/"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-500 transition hover:text-slate-700"
+        <a
+          href="https://www.2lo.sandomierz.pl/"
+          target="_top"
+          className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 transition hover:text-slate-800"
         >
-          <ArrowLeft size={16} /> Strona główna
-        </Link>
+          <ArrowLeft size={16} aria-hidden="true" /> Strona główna szkoły
+        </a>
 
         <div className="space-y-1 text-center">
           <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-50 text-brand-500">

@@ -9,4 +9,9 @@ if (!supabaseUrl || !supabaseAnonKey) {
   )
 }
 
-export const supabase = createClient(supabaseUrl, supabaseAnonKey)
+// Tabele Planera leżą w osobnym schemacie „planer” (baza współdzielona z innym projektem).
+export const DB_SCHEMA = 'planer'
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
+  db: { schema: DB_SCHEMA },
+})
