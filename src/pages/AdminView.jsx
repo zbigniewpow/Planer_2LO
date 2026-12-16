@@ -62,7 +62,7 @@ export default function AdminView() {
       .channel(`lessons-class-${selectedClass}`)
       .on(
         'postgres_changes',
-        { event: '*', schema: 'public', table: 'lessons', filter: `class_id=eq.${selectedClass}` },
+        { event: '*', schema: 'planer', table: 'lessons', filter: `class_id=eq.${selectedClass}` },
         () => loadLessons(),
       )
       .subscribe()
